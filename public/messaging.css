@@ -1,0 +1,114 @@
+/* ===== round 10: messaging (mail, send screens, WhatsApp marker, reminders) ===== */
+
+/* --- מייל: כל חלונית נגללת לעצמה בגלגלת, במגע ובמקלדת. הכלים בשורה אחת-שתיים, כדי שהרשימה תקבל את רוב הגובה --- */
+.mail-side { grid-template-rows: auto minmax(0, 1fr); }
+.mail-list { min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.mail-messages { -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.mail-messages:focus-visible, .mail-list:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.mail-tools { gap: 6px; padding: 8px 10px; }
+.mail-tools .search { flex: 1 1 210px; min-width: 0; }
+.mail-tools > select.input { flex: 1 1 210px; }
+.mail-folders { flex: 1 1 100%; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.mail-folders .chip { min-height: 32px; padding: 0 9px; font-size: .84rem; gap: 4px; }
+.mail-folders select.mail-more { flex: 0 1 auto; width: auto; min-height: 32px; height: 32px; padding: 0 26px 0 10px; padding-inline: 10px 26px; border-radius: 999px; font-size: .84rem; font-weight: 600; background-color: var(--paper); }
+.mail-folders select.mail-more.on { background-color: var(--brand); color: #fff; border-color: var(--brand); }
+@media (max-width: 1180px) and (min-width: 901px), (max-width: 420px) {
+  /* צר: התיקיות כסמלים (השם בריחוף ובקורא מסך), והתיקייה הנבחרת עם השם */
+  .mail-folders .chip[aria-pressed="false"] .chip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 420px) { .mail-folders .chip { padding: 0 7px; } .mail-folders select.mail-more { padding-inline: 8px 22px; } }
+/* טלפון קטן מאוד (240 פיקסלים): מצב החיבור בסרגל העליון כסמל בלבד, כדי שהסרגל לא יגלוש הצידה */
+@media (max-width: 300px) {
+  body { min-inline-size: 0; }
+  .topbar { padding-inline: 2px; gap: 2px; }
+  .topbar .conn { font-size: 0; gap: 0; padding-inline: 5px; }
+  .topbar-end { gap: 0; }
+  .topbar .icon-btn, .topbar .btn-ai { min-width: 34px; width: 34px; padding: 0; }
+  /* כרטיסים זה לצד זה (כרטיס התלמיד): בטלפון קטן עמודה אחת ברוחב המסך */
+  .grid-2, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .card-head { flex-wrap: wrap; }
+  .card-actions { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+  .card-actions .btn { max-width: 100%; white-space: normal; height: auto; }
+}
+.mail-item { width: 100%; grid-template-columns: minmax(0, 1fr); }
+.mail-list, .mail-row { grid-template-columns: minmax(0, 1fr); }
+.mail-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (max-width: 900px) {
+  /* טלפון: רשימת ההודעות היא חלק מהעמוד (גלילה רגילה באצבע), בלי תיבה קטנה בתוך תיבה */
+  .mail-side { max-height: none !important; height: auto !important; overflow: visible; }
+  .mail-list { overflow: visible; touch-action: auto; }
+  .mail-messages { touch-action: auto; }
+}
+
+/* --- גוף ההודעה: טקסט נקי, ציטוטים מקופלים, קישורים קצרים --- */
+.mail-body { white-space: normal; display: grid; gap: .75em; min-width: 0; }
+.mail-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.mail-quote { margin: 2px 0; padding: 2px 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--border-strong); color: var(--muted); display: grid; gap: .6em; min-width: 0; }
+.mail-quote .mail-quote { border-inline-start-color: #ddd5c6; }
+.mail-history-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--soft); color: var(--muted); font: inherit; font-size: .82rem; cursor: pointer; }
+.mail-history-toggle:hover { color: var(--ink); border-color: var(--border-strong); }
+.mail-history-toggle .dots { letter-spacing: 2px; font-weight: 800; }
+.mail-history { display: grid; gap: 6px; min-width: 0; }
+.mail-history[hidden] { display: none; }
+.mail-link { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; unicode-bidi: isolate; }
+.mail-link:hover { color: var(--brand); }
+.mail-link-chip { display: inline-flex; align-items: center; gap: 4px; max-width: min(100%, 320px); padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--paper);
+  font-size: .82rem; line-height: 1.7; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: baseline; }
+.mail-link-chip svg { flex: none; }
+
+/* --- שליחה לרבים: היעדים מתחת לתיבות הסימון של הערוצים --- */
+.recipients-table .disclose { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font-size: .9rem; transition: transform .12s; vertical-align: middle; }
+.recipients-table .disclose:hover { background: var(--soft); color: var(--ink); }
+.recipients-table .disclose.open { transform: rotate(-90deg); color: var(--brand); }
+.recipients-table .disclose-all { margin-inline-end: 4px; }
+.recipients-table .disclose-all.mixed { color: var(--gold); }
+.recipients-table tr.dest-row > td { background: #fbf9f3; border-top: 0; vertical-align: top; padding-top: 4px; padding-bottom: 8px; }
+.recipients-table tr.dest-row .dest-label { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.dest-list { display: grid; gap: 3px; justify-items: start; min-width: 0; }
+.dest { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; white-space: nowrap; cursor: pointer; padding: 1px 4px; border-radius: 6px; }
+.dest:hover { background: var(--soft); }
+.dest input { margin: 0; width: 15px; height: 15px; }
+.dest .dest-who { color: var(--muted); }
+.dest .dest-addr { direction: ltr; unicode-bidi: isolate; }
+.dest.is-off { color: var(--faint); cursor: help; }
+.dest.is-off .dest-addr { text-decoration: line-through dotted; }
+.dest.is-extra .dest-who { color: var(--brand-ink); }
+.dest-add { border: 0; background: none; color: var(--brand-ink); font: inherit; font-size: .78rem; cursor: pointer; padding: 1px 4px; border-radius: 6px; }
+.dest-add:hover { background: var(--soft); text-decoration: underline; }
+.dest-add-form { display: inline-flex; gap: 4px; align-items: center; }
+.dest-add-form .input { min-height: 28px; height: 28px; width: 150px; font-size: .8rem; padding: 0 6px; }
+.dest-add-form .btn { min-height: 28px; }
+.dest-error { color: var(--absent); font-size: .76rem; white-space: normal; max-width: 180px; }
+.dest-none { color: var(--faint); font-size: .78rem; }
+.recipients-table .chan-count { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-inline-start: 3px; padding: 0 4px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .7rem; font-weight: 700; vertical-align: middle; }
+.recipients-table th .disclose-all { vertical-align: middle; }
+
+/* --- "בוואטסאפ": המספר קיבל הודעת וואטסאפ (נמסרה או נקראה) --- */
+.wa-on { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; padding: 0 7px; border-radius: 10px; background: #e3f4e8; color: #1b6b3a; font-size: .76rem; font-weight: 700; line-height: 1.7; vertical-align: middle; max-width: 100%; }
+.wa-on .wa-when { white-space: normal; }
+.phone-wa { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; max-width: 100%; }
+.wa-off { white-space: normal; }
+.wa-on::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #25a35a; flex: none; }
+.wa-on .wa-when { font-weight: 500; color: #3f7a55; }
+.wa-off { color: var(--faint); font-size: .76rem; }
+
+/* --- תזכורות: מתי יישלח --- */
+.remind-sendtime { margin: 0; font-size: .84rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.remind-sendtime strong { color: var(--ink); }
+
+/* --- אסיפות ומבחנים: רשימת המוזמנים נפתחת ממשולש --- */
+.invited-fold { display: grid; gap: 6px; }
+.invited-fold > .invited-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 4px; border-radius: 6px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.invited-fold > .invited-toggle:hover { background: var(--soft); }
+.invited-fold > .invited-toggle .tri { display: inline-block; transition: transform .12s; color: var(--muted); }
+.invited-fold > .invited-toggle[aria-expanded="true"] .tri { transform: rotate(-90deg); color: var(--brand); }
+.invited-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--paper); }
+.invited-list li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; min-width: 0; }
+.invited-list li + li { border-top: 1px solid var(--border); }
+.invited-list li .grow { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.invited-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+/* --- תבניות וואטסאפ: סיבת דחייה בעברית ואבחון --- */
+.tpl-reject { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--absent-bg); color: var(--absent); font-size: .88rem; line-height: 1.55; }
+.tpl-reject strong { color: var(--absent); }
+.tpl-diag { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }

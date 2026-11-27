@@ -1,0 +1,21 @@
+/* The page shell: rules added on 25.11.2026 (the 1.7.0 phone test) in a file of their own, since app.css is in open web branches.
+   They may move into app.css later. */
+
+/* The Bluetooth indicator in the phone app (public/native.mjs, renderMeshPill: .with-mesh on .topbar-end while it shows). Up to
+   420px a registrar's top bar was wider than the screen with it: "יציאה" cut in half at 360px (Galaxy S24), off it at 349px (Jelly
+   Star), and the screen's title gone. There the separate Wi-Fi button gives the indicator its place: the connection pill beside it
+   opens the same Wi-Fi panel, and the indicator is a little narrower, so the screen's title keeps the room it had before 1.7.0.
+   A tablet has no indicator, so nothing changes there. */
+.conn.conn-mesh { margin-inline-start: 6px; cursor: pointer; }
+@media (max-width: 420px) {
+  .topbar-end.with-mesh > .icon-btn[aria-label="חיבור לרשת Wi\2011 Fi"] { display: none; }
+  .topbar-end .conn.conn-mesh { margin-inline-start: 4px; padding-inline: 8px; }
+}
+
+/* Printing (the booklet's "הדפסה", and Ctrl+P on any screen): the skip link waits off the screen at inline-start -9999px, which in
+   RTL is 10,000px to the right of the page. On the screen that side does not scroll, but Chromium's print (desktop, and the
+   Android app's WebView alike) counted it in the page's width, shrank the page to half and shifted it: the text cut at the left
+   edge and half of every sheet empty. */
+@media print {
+  .skip { display: none !important; }
+}

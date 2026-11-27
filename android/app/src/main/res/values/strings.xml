@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">רישום</string>
+    <string name="admin_description">נעילת הטאבלט באפליקציית הרישום (מצב קיוסק), כדי שהרושמים ישתמשו רק בה.</string>
+
+    <string name="channel_status">מצב הרישום</string>
+    <string name="channel_status_desc">ההתראה הקבועה: חיבור, רישומים שממתינים ושליחה</string>
+    <string name="channel_pending">רישומים ממתינים</string>
+    <string name="channel_pending_desc">המספר על סמל האפליקציה</string>
+    <string name="channel_files">קבצים</string>
+    <string name="action_sync_now">שליחה עכשיו</string>
+    <string name="pending_count">%1$d רישומים ממתינים לשליחה</string>
+
+    <string name="widget_status">מצב הרישום</string>
+    <string name="widget_dashboard">לוח בקרה</string>
+    <string name="widget_dashboard_desc">הסדר הנוכחי, נוכחות היום ואישורים</string>
+    <string name="widget_status_desc">חיבור ורישומים שממתינים לשליחה</string>
+    <string name="widget_need_login">צריך להיכנס לאפליקציה</string>
+    <string name="widget_staff_only">לוח הבקרה מוצג לצוות בלבד</string>
+    <string name="widget_loading">טוען…</string>
+    <string name="widget_refresh">רענון</string>
+    <string name="widget_today">נוכחות היום</string>
+    <string name="widget_approvals">באישור היום</string>
+    <string name="widget_streaks">רצף חיסורים</string>
+    <string name="widget_seder">%1$s · נרשמו %2$d מתוך %3$d</string>
+    <string name="widget_no_seder">אין סדר פתוח עכשיו</string>
+
+    <string name="shortcut_register">רישום נוכחות</string>
+    <string name="shortcut_dashboard">לוח בקרה</string>
+    <string name="shortcut_students">מסד תלמידים</string>
+    <string name="shortcut_attendance">טבלת נוכחות</string>
+
+    <string name="file_saved">הקובץ נשמר בתיקיית ההורדות: %1$s</string>
+    <string name="file_failed">שמירת הקובץ נכשלה</string>
+    <string name="download_started">ההורדה התחילה: %1$s</string>
+    <string name="blocked_in_kiosk">לא זמין בטאבלט נעול</string>
+    <string name="choose_file">בחירת קובץ</string>
+    <!-- APK 1.7.0: the window after a file was saved (Downloads.kt), and printing (Printing.kt) -->
+    <string name="download_failed">ההורדה נכשלה. בודקים את החיבור ומנסים שוב.</string>
+    <string name="file_saved_title">נשמר בהורדות</string>
+    <string name="file_saved_body">%1$s\nנשמר בתיקיית ההורדות של המכשיר.</string>
+    <string name="file_ready_title">PDF להדפסה</string>
+    <string name="file_ready_body">%1$s\nבטאבלט נעול הקובץ לא נשמר בהורדות. אפשר להדפיס אותו מכאן, והוא נמחק אחרי ההדפסה.</string>
+    <string name="kiosk_only_pdf">בטאבלט נעול אפשר רק להדפיס קובץ PDF. את הקובץ הזה מורידים במחשב או בטלפון.</string>
+    <string name="file_too_big">הקובץ גדול מדי לשמירה באפליקציה. מורידים אותו במחשב.</string>
+    <string name="file_busy">קבצים אחרים עוד נשמרים. מנסים שוב בעוד רגע.</string>
+    <string name="file_open">פתיחה</string>
+    <string name="file_share">שיתוף</string>
+    <string name="file_print">הדפסה</string>
+    <string name="file_close">סגירה</string>
+    <string name="file_no_app">אין במכשיר אפליקציה שיכולה לפתוח את הקובץ הזה</string>
+    <string name="print_failed">חלון ההדפסה לא נפתח</string>
+
+    <string name="offline_title">אין חיבור לאינטרנט</string>
+    <string name="offline_body">המערכת תיפתח לבד כשהחיבור יחזור.</string>
+    <string name="retry">ניסיון חוזר</string>
+
+    <!-- Wi-Fi in a locked tablet (kiosk/WifiPicker.kt): pick a network and type its password, nothing else opens -->
+    <string name="wifi_title">חיבור לרשת Wi‑Fi</string>
+    <string name="wifi_connected_to">מחובר לרשת %1$s</string>
+    <string name="wifi_not_connected">לא מחובר לאף רשת</string>
+    <string name="wifi_off">ה־Wi‑Fi כבוי</string>
+    <string name="wifi_turn_on">הפעלת Wi‑Fi</string>
+    <string name="wifi_turn_off">כיבוי Wi‑Fi</string>
+    <string name="gate_device">%1$s</string>
+    <!-- round 16 (the user): connected only when the server answers; no count of waiting marks; "עדכונים", not only marks -->
+    <string name="gate_status_ok">מחובר · הכל מעודכן</string>
+    <string name="gate_status_offline">אופליין · אין עדכונים שממתינים לשליחה</string>
+    <string name="gate_status_offline_waiting">אופליין · יש עדכונים שממתינים לשליחה</string>
+    <string name="gate_status_sending">מסנכרן… %1$d%% הושלמו</string>
+    <string name="gate_device_none">הטאבלט עוד לא רשום במערכת</string>
+    <string name="wifi_scanning">מחפש רשתות…</string>
+    <string name="wifi_none_found">לא נמצאו רשתות. אפשר לנסות שוב, או להוסיף רשת לפי השם שלה.</string>
+    <string name="wifi_no_list">רשימת הרשתות לא זמינה בטאבלט הזה. אפשר להתחבר לפי שם הרשת: "רשת אחרת…".</string>
+    <string name="wifi_refresh">חיפוש מחדש</string>
+    <string name="wifi_other">רשת אחרת…</string>
+    <string name="wifi_close">סגירה</string>
+    <string name="wifi_secured">מאובטחת</string>
+    <string name="wifi_open">פתוחה</string>
+    <string name="wifi_saved">שמורה</string>
+    <string name="wifi_current">מחוברת</string>
+    <string name="wifi_signal_strong">אות חזק</string>
+    <string name="wifi_signal_medium">אות בינוני</string>
+    <string name="wifi_signal_weak">אות חלש</string>
+    <string name="wifi_password_for">הסיסמה של %1$s</string>
+    <string name="wifi_password">סיסמה</string>
+    <string name="wifi_show_password">הצגת הסיסמה</string>
+    <string name="wifi_connect">התחברות</string>
+    <string name="wifi_network_name">שם הרשת</string>
+    <string name="wifi_password_optional">סיסמה (ריק אם הרשת פתוחה)</string>
+    <string name="wifi_connecting">מתחבר לרשת %1$s…</string>
+    <string name="wifi_connected_ok">מחובר לרשת %1$s</string>
+    <!-- APK 1.6.2: one join at a time (kiosk/WifiPicker.kt, JoinGate) -->
+    <string name="wifi_busy">עוד מתחברים לרשת %1$s. אפשר לבחור רשת אחרת כשהניסיון הזה יסתיים (תוך חצי דקה לכל היותר).</string>
+    <string name="wifi_failed">לא הצלחנו להתחבר לרשת %1$s. כדאי לבדוק את הסיסמה ולנסות שוב.</string>
+    <string name="wifi_enterprise">זו רשת ארגונית (שם משתמש וסיסמה). מנהל צריך לשחרר את הטאבלט כדי לחבר אותה בהגדרות.</string>
+    <string name="wifi_cannot_add">אנדרואיד לא אפשר להוסיף את הרשת הזו.</string>
+    <string name="wifi_password_short">סיסמה של Wi‑Fi היא לפחות 8 תווים</string>
+    <!-- round 22 (APK 1.6.1): a failed join leaves no wrong password behind, and a saved network can get a new one -->
+    <string name="wifi_failed_typed">לא הצלחנו להתחבר לרשת %1$s. הסיסמה שהוקלדה לא נשמרה. כדאי לבדוק אותה ולהקליד שוב.</string>
+    <string name="wifi_type_again">הקלדת הסיסמה מחדש</string>
+    <string name="wifi_change_password">החלפת סיסמה</string>
+    <string name="wifi_saved_choice">הרשת שמורה בטאבלט. אפשר להתחבר עם הסיסמה השמורה, או להקליד סיסמה חדשה.</string>
+    <string name="wifi_saved_failed">הניסיון האחרון להתחבר לרשת הזו נכשל. אפשר להקליד סיסמה חדשה, או לנסות שוב עם הסיסמה השמורה.</string>
+    <!-- round 22 (the user's decision): a new password for a saved network takes a personal code; slow is not a failure -->
+    <string name="wifi_replace_who">מי מחליף את הסיסמה?</string>
+    <string name="wifi_replace_code">הקוד האישי שלך, כדי להחליף את הסיסמה של %1$s.</string>
+    <string name="wifi_replace_no_codes">אין בטאבלט הזה קודים אישיים, ולכן אי אפשר להחליף כאן סיסמה של רשת שמורה.</string>
+    <string name="wifi_replace_warning">הרשת שמורה בטאבלט, והסיסמה שלה לא ידועה לאפליקציה. אם הסיסמה החדשה שגויה, החיבור הקיים יימחק ולא יחזור. להמשיך?</string>
+    <string name="wifi_slow_typed">החיבור לרשת %1$s עוד לא הושלם. הסיסמה החדשה נשמרה בטאבלט, ואנדרואיד ימשיך לנסות להתחבר לבד.</string>
+    <string name="wifi_slow">החיבור לרשת %1$s עוד לא הושלם. אנדרואיד ימשיך לנסות להתחבר לבד.</string>
+    <string name="offline_wifi">חיבור לרשת Wi‑Fi</string>
+    <!-- round 22, deploy 7 (APK 1.6.1): "פרטים" beside a saved network: its password after a personal code, logged (kiosk/WifiVault.kt) -->
+    <string name="wifi_details">פרטים</string>
+    <string name="wifi_details_who">מי מבקש לראות את הסיסמה?</string>
+    <string name="wifi_details_code">הקוד האישי שלך, כדי לראות את הסיסמה של %1$s. ההצגה נרשמת ביומן.</string>
+    <string name="wifi_details_no_codes">אין בטאבלט הזה קודים אישיים, ולכן אי אפשר להציג כאן סיסמה.</string>
+    <string name="wifi_details_open">רשת פתוחה, בלי סיסמה.</string>
+    <string name="wifi_details_unknown">האפליקציה לא מכירה את הסיסמה של הרשת הזו. כנראה היא נשמרה בהגדרות של אנדרואיד, ואנדרואיד לא מגלה אותה לאף אפליקציה. לכן היא גם לא משותפת עם הטאבלטים האחרים. מי שמקליד את הסיסמה שלה פעם אחת ב"רשת אחרת…" משתף אותה.</string>
+    <string name="wifi_details_shared">רשת משותפת: הסיסמה הגיעה מהשרת.</string>
+    <string name="wifi_details_typed">הסיסמה הוקלדה בטאבלט הזה.</string>
+    <string name="wifi_details_logged">ההצגה נרשמה ביומן על שם %1$s.</string>
+    <string name="wifi_details_log_failed">לא הצלחנו לרשום את ההצגה ביומן, ולכן הסיסמה לא מוצגת. אפשר לנסות שוב.</string>
+
+    <!-- The code screen of a managed tablet (round 11; round 16: the personal code, any role): signin/Gate.kt, signin/Signin.kt -->
+    <string name="gate_title">כניסה</string>
+    <string name="gate_none">עוד אין משתמשים בטאבלט. משתמש מופיע כאן אחרי שנקבע לו קוד אישי (החשבון שלי, או משתמשים והרשאות) וכשהטאבלט מחובר לאינטרנט. הטאבלט צריך להיות רשום ומאושר במערכת.</string>
+    <string name="gate_other">כניסה עם קוד חד־פעמי</string>
+    <string name="gate_other_offline">המכשיר לא מחובר לרשת. נא לחבר ולנסות שוב.</string>
+    <string name="gate_enter">כניסה</string>
+    <string name="gate_code_enter">הקוד האישי</string>
+    <string name="gate_search">חיפוש שם</string>
+    <string name="gate_no_match">אין שם שמתאים לחיפוש</string>
+    <string name="gate_needs_net">צריך אינטרנט פעם אחת</string>
+    <string name="rotation_auto">אוטומטי</string>
+    <string name="rotation_portrait">נעול לאורך</string>
+    <string name="rotation_landscape">נעול לרוחב</string>
+    <string name="gate_display">בהירות וסיבוב (%1$s)</string>
+    <string name="display_title">תצוגה</string>
+    <string name="display_brightness">בהירות המסך (נשארת כך עד שמשנים)</string>
+    <string name="display_brightness_auto">אוטומטית לפי האור בחדר (עלולה להחשיך לבד כשמכסים את חיישן האור)</string>
+    <string name="display_rotation">סיבוב המסך</string>
+    <string name="display_rotation_auto">מסתובב עם הטאבלט (אוטומטי)</string>
+    <string name="display_rotation_portrait">נעול לאורך</string>
+    <string name="display_rotation_landscape">נעול לרוחב</string>
+    <string name="display_close">סגירה</string>
+    <string name="gate_needs_net_long">הקוד האישי עוד לא הגיע לטאבלט, או נחסם אחרי ניסיונות שגויים. הוא יעבוד אחרי שהטאבלט יתחבר לאינטרנט.</string>
+    <string name="signin_wrong">קוד שגוי. נסה שוב.</string>
+    <string name="signin_blocked">יותר מדי קודים שגויים. הכניסה בשם הזה חסומה בטאבלט לזמן מה (כל חסימה ארוכה מהקודמת). מנהל יכול לקבוע קוד חדש.</string>
+
+    <string name="kiosk_released_until">הטאבלט משוחרר עד %1$s</string>
+    <string name="kiosk_settings">הגדרות</string>
+    <string name="kiosk_wifi">Wi‑Fi</string>
+    <string name="kiosk_lock_now">נעילה עכשיו</string>
+    <string name="kiosk_remove">הסרת הנעילה לצמיתות</string>
+    <string name="kiosk_remove_confirm">האפליקציה תפסיק להיות מנהלת המכשיר, והטאבלט יחזור להיות טאבלט רגיל. כדי לנעול אותו שוב צריך איפוס להגדרות היצרן וסריקה של קוד ה־QR. להמשיך?</string>
+    <string name="kiosk_pin_title">שחרור הטאבלט</string>
+    <string name="kiosk_pin_hint">קוד השחרור</string>
+    <string name="kiosk_pin_wrong">הקוד שגוי</string>
+    <string name="kiosk_pin_none">לא הוגדר קוד שחרור. מנהל יכול לשחרר את הטאבלט ממסך הטאבלטים במערכת.</string>
+    <string name="kiosk_pin_ok">הטאבלט משוחרר ל־30 דקות</string>
+    <string name="kiosk_release">שחרור</string>
+    <string name="cancel">ביטול</string>
+    <string name="yes_continue">כן, להמשיך</string>
+    <!-- APK 1.6.2: the device was revoked on the site, and its local data was deleted (Revoked.kt) -->
+    <string name="revoked_wiped">המכשיר הזה בוטל במערכת, ולכן הנתונים שנשמרו בו נמחקו. אפשר לרשום אותו מחדש.</string>
+    <plurals name="revoked_wiped_lost">
+        <item quantity="one">המכשיר הזה בוטל במערכת, ולכן הנתונים שנשמרו בו נמחקו, כולל רישום אחד שלא נשלח. אפשר לרשום את המכשיר מחדש.</item>
+        <item quantity="two">המכשיר הזה בוטל במערכת, ולכן הנתונים שנשמרו בו נמחקו, כולל %1$d רישומים שלא נשלחו. אפשר לרשום את המכשיר מחדש.</item>
+        <item quantity="other">המכשיר הזה בוטל במערכת, ולכן הנתונים שנשמרו בו נמחקו, כולל %1$d רישומים שלא נשלחו. אפשר לרשום את המכשיר מחדש.</item>
+    </plurals>
+</resources>

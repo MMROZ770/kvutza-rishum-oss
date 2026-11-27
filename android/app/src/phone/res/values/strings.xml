@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The phone edition's name, as in Google Play (docs/decisions.md, "Google Play"). The tablet keeps "רישום". -->
+    <string name="app_name">מערכת הרישום CYTTL 770</string>
+    <!-- APK 1.7.0: the name under the icon (the launcher cuts the long one). Only the activity's label: the app's name stays app_name. -->
+    <string name="launcher_name">Rishum Kvutza</string>
+    <!-- In Android's notification settings. The phone shows the notification only while marks wait, and in the Bluetooth mesh's
+         search windows (StatusService.shouldRun). -->
+    <string name="channel_status_desc">חיבור, רישומים שממתינים ושליחה, ורשת הבלוטוס. מוצגת רק כשיש רישומים שממתינים לשליחה, ומ־15 דקות לפני כל סדר ועד שעה אחריו. כשהטלפון נושא רישומים של מכשירים אחרים, היא נשארת עד שעתיים אחרי כן, עד שהם נשלחים.</string>
+
+    <!-- The code screen (signin/Gate.kt) on a phone: the same texts as the tablet's, with "טלפון" for "טאבלט" -->
+    <string name="gate_none">עוד אין משתמשים בטלפון. משתמש מופיע כאן אחרי שנקבע לו קוד אישי וכשהטלפון מחובר לאינטרנט. הטלפון צריך להיות רשום ומאושר במערכת.</string>
+    <string name="gate_device_none">הטלפון עוד לא רשום במערכת</string>
+    <string name="gate_needs_net_long">הקוד האישי עוד לא הגיע לטלפון, או נחסם אחרי ניסיונות שגויים. הוא יעבוד אחרי שהטלפון יתחבר לאינטרנט.</string>
+    <string name="signin_blocked">יותר מדי קודים שגויים. הכניסה בשם הזה חסומה בטלפון לזמן מה (כל חסימה ארוכה מהקודמת). מנהל יכול לקבוע קוד חדש.</string>
+
+    <!-- APK 1.7.0: the button of the window that says a revoked phone deleted its data (WipeNotice.kt; the message is revoked_wiped*) -->
+    <string name="wipe_notice_ok">הבנתי</string>
+</resources>

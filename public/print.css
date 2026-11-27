@@ -1,0 +1,72 @@
+/* הדפסה ל־PDF: דפי A4 שנבנים ב־print.mjs. המידות (שוליים, הבלאנק, גובה הטבלה) מגיעות מ־print-layout.mjs כמשתני CSS על השורש.
+   קובץ נפרד ולא style בתוך הדף: מדיניות האבטחה של האתר (style-src 'self') חוסמת עיצוב שכתוב בתוך המסמך. */
+@font-face { font-family: Heebo; src: url('/hebrew.woff2') format('woff2'); font-weight: 400 800; font-display: block; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Heebo; src: url('/latin.woff2') format('woff2'); font-weight: 400 800; font-display: block; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@page { size: 210mm 297mm; margin: 0; }
+@page land { size: 297mm 210mm; margin: 0; }
+/* גודל הדף לפי הבחירה (Letter בארצות הברית, A4 לדוחות להורים), לאורך ולרוחב */
+@page a4 { size: 210mm 297mm; margin: 0; }
+@page a4-land { size: 297mm 210mm; margin: 0; }
+@page letter { size: 215.9mm 279.4mm; margin: 0; }
+@page letter-land { size: 279.4mm 215.9mm; margin: 0; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: Heebo, Arial, sans-serif; color: #1d2420; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.probe { position: absolute; top: 0; inset-inline-start: 0; visibility: hidden; white-space: nowrap; }
+.measure { position: absolute; top: 0; inset-inline-start: 0; visibility: hidden; }
+
+/* דף: קופסה בגודל A4 בדיוק. הבלאנק למעלה (ביחס הגובה/רוחב המקורי), כותרת, הטבלה, ובתחתית מספר העמוד */
+.page { position: relative; width: var(--pw, 210mm); height: var(--ph, 297mm); overflow: hidden; padding: var(--m-top) var(--m-side) 0; break-after: page; page-break-after: always; break-inside: avoid; }
+.page.land { page: land; width: var(--pw, 297mm); height: var(--ph, 210mm); }
+.page.paper-a4 { page: a4; } .page.paper-a4.land { page: a4-land; }
+.page.paper-letter { page: letter; } .page.paper-letter.land { page: letter-land; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.lh { display: block; width: var(--lh-w); height: var(--lh-h); margin: 0 auto; object-fit: fill; }
+.ph-title { height: var(--title-h); margin-top: var(--lh-gap); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.ph-title h1 { margin: 0; font-size: 12.5pt; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-sub { margin: 0; font-size: 8.5pt; line-height: 1.35; color: #566057; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-sub b { color: #29342c; }
+.pbody { height: var(--body-h); overflow: hidden; }
+
+/* הטבלה: רוחב כל עמודה נקבע מראש (table-layout: fixed), ושורה אף פעם לא נחתכת בין דפים */
+.pt { border-collapse: collapse; table-layout: fixed; line-height: 1.25; margin: 0 auto; }
+.pt th, .pt td { padding: var(--vpad) 1.1mm; border: 1px solid #d6cfc1; overflow: hidden; overflow-wrap: anywhere; vertical-align: middle; text-align: right; }
+.pt .k-number, .pt .k-percent { padding-left: .8mm; padding-right: .8mm; }
+.pt .k-status { padding-left: .45mm; padding-right: .45mm; }
+.pt th { background: #334237; color: #fff; font-weight: 700; text-align: center; border-color: #4a5a4e; }
+.pt th.day, .pt th.sub { font-size: 85%; }
+.pt th.day { padding-left: .45mm; padding-right: .45mm; overflow-wrap: normal; }
+.pt th.day small { display: block; font-size: 100%; font-weight: 400; color: #dfe6e0; }
+.pt th.sub { background: #3f5a48; }
+.pt tbody tr:nth-child(even) td { background: #f7f5ef; }
+.pt td.keep { font-weight: 700; }
+.pt td.num, .pt td.mark { text-align: center; white-space: nowrap; }
+.pt td.num.g { background: #e3efe6; color: #24583a; font-weight: 700; }
+.pt td.num.y { background: #fbefd5; color: #7a4f00; font-weight: 700; }
+.pt td.num.r { background: #f7e3e1; color: #97302a; font-weight: 700; }
+.pt td.mark { font-weight: 800; }
+.pt td.mark.g { background: #e3efe6; color: #24583a; }
+.pt td.mark.a { background: #fbefd5; color: #7a4f00; }
+.pt td.mark.r { background: #f7e3e1; color: #97302a; }
+.pt td.mark.b { background: #e6edf4; color: #34506b; }
+.pt td.mark.n { color: #9aa19b; font-weight: 400; }
+.pt td.mark.u { color: #8b938c; }
+/* קו מודגש בין יום ליום */
+.pt .day-start { border-right: 1.5px solid #7d8b80; }
+.pt th.day-start { border-right-color: #9fb0a3; }
+
+.pf { position: absolute; left: var(--m-side); right: var(--m-side); bottom: var(--m-bottom); height: var(--foot-h); font-size: 7.5pt; color: #566057; display: flex; flex-direction: column; justify-content: flex-end; }
+/* שורת הערה בתחתית הדף (שורת החישוב של הנוכחות): GEOM.note ו־GEOM.notePt ב־print-layout.mjs. ארוכה מרוחב הדף נשברת,
+   והגובה (--note-h) כבר כולל את השורה הנוספת */
+.pf-note { height: var(--note-h); display: flex; justify-content: center; align-items: center; text-align: center; white-space: normal; overflow: hidden; font-size: 6.5pt; line-height: var(--note-line); }
+.pf-legend { height: 4mm; display: flex; gap: 3.5mm; justify-content: center; align-items: center; white-space: nowrap; font-size: 7pt; overflow: hidden; }
+.pf-legend span { display: inline-flex; align-items: center; gap: 1mm; }
+.pf-legend .mark { display: inline-grid; place-items: center; min-width: 4.2mm; height: 3.3mm; padding: 0 .6mm; border-radius: .8mm; font-weight: 800; }
+.pf-legend .mark.g { background: #e3efe6; color: #24583a; } .pf-legend .mark.a { background: #fbefd5; color: #7a4f00; } .pf-legend .mark.r { background: #f7e3e1; color: #97302a; }
+.pf-legend .mark.b { background: #e6edf4; color: #34506b; } .pf-legend .mark.n { color: #9aa19b; font-weight: 400; }
+.pf-row { height: 5mm; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 4mm; border-top: .6px solid #c9c1b2; padding-bottom: .4mm; white-space: nowrap; }
+.pf-row span { overflow: hidden; text-overflow: ellipsis; }
+.pf-row .pn { font-weight: 700; color: #29342c; }
+.pf-row span:last-child { text-align: left; }

@@ -1,0 +1,145 @@
+/* ===== אישי: תזכורות, יומן, תצוגות שמורות, התאמת לוח הבקרה (public/reminders.mjs, screens/calendar.mjs, saved-views.mjs, dashboard-edit.mjs) ===== */
+.field-label { font-weight: 700; font-size: .95rem; }
+.small { font-size: .85rem; }
+.flip { transform: rotate(180deg); }
+.cal-page .chip-sm, .de .chip-sm, .dialog .chip-sm { min-height: 34px; padding: 0 11px; font-size: .9rem; }
+
+/* הפעמון */
+.rm-bell { position: relative; }
+/* בטלפון: הפעמון נכנס לסרגל העליון בלי שהדף יתרחב (רווחים קטנים יותר, הכפתורים באותו גודל) */
+@media (max-width: 520px) { .topbar { padding-inline: 6px; gap: 4px; } .topbar-end { gap: 3px; } .rm-bell { width: 40px; } }
+/* 25.11: up to 420px the title was hidden here whenever the bell was in the bar, and the date stayed. Now the bar fits itself by one
+   rule (public/app.mjs, fitTitle): the date gives way first, then the title loses words, so "מסד תלמידים" stays whole at 390px. */
+.rm-badge { position: absolute; top: 2px; inset-inline-end: 0; min-width: 19px; height: 19px; padding: 0 5px; font-size: .7rem; pointer-events: none; }
+
+/* חלונית התזכורת */
+.rm-form { display: grid; gap: 14px; }
+.rm-form .form-section > .chips + div:not(:empty), .cal-page .form-section .chips + div:not(:empty) { margin-top: 10px; }
+.rm-about { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--soft); font-weight: 700; color: var(--brand); }
+.rm-custom { margin-top: 10px; align-items: end; }
+.rm-more > summary { cursor: pointer; font-weight: 700; color: var(--brand); padding: 8px 0; }
+.rm-student { position: relative; }
+.rm-results { position: absolute; inset-inline: 0; top: calc(100% + 4px); z-index: 5; background: var(--paper); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 4px; display: grid; }
+.rm-results .menu-item small { margin-inline-start: auto; }
+
+/* רשימת תזכורות (פעמון, יומן, לוח הבקרה) */
+.rm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rm-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+.rm-item.due { border-color: #e0b75e; background: #fffaf0; }
+.rm-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); color: var(--brand); }
+.rm-item.kind-task .rm-icon { background: var(--approved-bg); color: var(--approved); }
+.rm-item.kind-notice .rm-icon { background: var(--present-bg); color: var(--present); }
+.rm-main { display: grid; gap: 2px; min-width: 0; }
+.rm-title { font-size: 1rem; overflow-wrap: anywhere; }
+.rm-meta { font-size: .85rem; }
+.rm-ctx { display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; color: var(--brand); text-decoration: none; font-weight: 600; }
+.rm-ctx:hover { text-decoration: underline; }
+.rm-note-line { font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-note { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--soft); white-space: pre-wrap; }
+.rm-body { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--soft); white-space: pre-wrap; font: inherit; font-size: .92rem; max-height: 50vh; overflow: auto; }
+
+/* יומן */
+.cal-page .tabs { margin-bottom: 2px; }
+.cal-body { display: grid; gap: var(--gap, 14px); }
+.cal-toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.cal-nav { display: flex; align-items: center; gap: 4px; }
+.cal-range { margin: 0 8px; font-size: 1.15rem; }
+.cal-layers { margin-inline-start: auto; }
+.cal-layers .layer-approvals[aria-pressed="true"] { background: var(--approved); border-color: var(--approved); }
+.cal-card { padding: 10px; }
+.cal-weekhead { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-weight: 700; color: var(--muted); font-size: .85rem; padding-bottom: 6px; }
+.cal-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-cell { min-height: 104px; border: 1px solid var(--border); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; background: var(--paper); min-width: 0; }
+.cal-cell:hover { border-color: var(--border-strong); }
+.cal-cell.pad { border: 0; background: transparent; cursor: default; }
+.cal-cell.shabbat { background: #faf7ef; }
+.cal-cell.today { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.cal-cell.selected { border-color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.cal-num { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+.cal-num small { font-size: .72rem; }
+.cal-es { display: grid; gap: 3px; min-width: 0; }
+.cal-e { display: flex; align-items: center; gap: 4px; min-height: 24px; padding: 1px 6px; border-radius: 6px; border: 0; font-size: .78rem; font-weight: 600; text-align: start; cursor: pointer; text-decoration: none;
+  color: var(--ink); background: var(--soft); min-width: 0; width: 100%; overflow: hidden; }
+.cal-e > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-e .icon { flex: none; }
+.cal-e.e-reminder { background: #fbefd5; color: #6a4500; }
+.cal-e.e-task { background: var(--approved-bg); color: var(--approved); }
+.cal-e.e-approval { background: #eef0ee; color: var(--none); }
+.cal-e.e-vacation { background: var(--present-bg); color: var(--present); cursor: default; }
+.cal-e.done { text-decoration: line-through; opacity: .65; }
+.cal-e.due { box-shadow: inset 0 0 0 1px #c48a1a; }
+.cal-more { font-size: .75rem; }
+.cal-dots { display: none; gap: 3px; justify-content: center; }
+.cal-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.cal-dots .dot-task { background: var(--approved); }
+.cal-dots .dot-approval { background: var(--none); }
+.cal-dots .dot-vacation { background: var(--present); }
+.cal-daylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cal-daylist .cal-e { font-size: .92rem; min-height: 34px; padding: 4px 10px; }
+.cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cal-wday, .cal-aday { padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cal-wday > *, .cal-aday > *, .cal-daylist li, .cal-daypanel .card-body > * { min-width: 0; }
+.cal-week .cal-e { align-items: flex-start; }
+.cal-week .cal-e > span { white-space: normal; overflow-wrap: anywhere; }
+.cal-wday.today, .cal-aday.today { border-color: var(--gold); }
+.cal-wday.shabbat { background: #faf7ef; }
+.cal-wday-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cal-wday-head .cal-add { margin-inline-start: auto; width: 34px; height: 34px; }
+.cal-none { margin: 0; }
+.cal-agenda { display: grid; gap: 10px; }
+.tasks-table td { vertical-align: top; }
+.late-text { color: var(--absent); font-weight: 700; }
+.input-sm { min-height: 36px; padding: 4px 8px; width: auto; }
+.sched-editor > .segmented { justify-self: start; }
+.rule-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rule-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rule-main { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+
+@media (max-width: 900px) {
+  .cal-week { grid-template-columns: 1fr; }
+  .cal-layers { margin-inline-start: 0; }
+}
+@media (max-width: 700px) {
+  .cal-cell { min-height: 54px; padding: 4px; align-items: center; }
+  .cal-num { flex-direction: column; align-items: center; gap: 0; }
+  .cal-es { display: none; }
+  .cal-dots { display: flex; }
+  .cal-range { font-size: 1rem; margin: 0 4px; }
+  .rm-item { grid-template-columns: auto 1fr; }
+  .rm-item > .row-actions { grid-column: 2; }
+}
+
+/* תצוגות שמורות */
+.sv-list { min-width: 260px; max-height: 60vh; overflow: auto; }
+.sv-name { overflow: hidden; text-overflow: ellipsis; }
+.sv-list .tag { margin-inline-start: auto; }
+.sv-sep { border: 0; border-top: 1px solid var(--border); margin: 4px 0; width: 100%; }
+.sv-empty { margin: 6px 10px; }
+.sv-manage { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sv-manage li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; }
+.sv-manage-name { display: grid; gap: 2px; min-width: 0; }
+
+/* התאמת לוח הבקרה */
+.de { display: grid; gap: 14px; }
+.de-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.de-item { border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+.de-item.open { border-color: var(--brand); }
+.de-row { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 4px; padding-inline-start: 12px; }
+.de-label { flex: 1; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.de-size { font-size: .82rem; white-space: nowrap; }
+.de-row .icon-btn { width: 38px; height: 38px; }
+.de-row .icon-btn:disabled { opacity: .3; cursor: default; }
+.de-params { display: grid; gap: 12px; padding: 4px 12px 14px; }
+.de-checks { display: grid; }
+.de-rules { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.de-rules li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; }
+.de-rules li > div:first-child { display: grid; min-width: 0; }
+.de-add { align-items: end; }
+.de-add .field { flex: 1 1 240px; }
+@media (max-width: 560px) { .de-size { display: none; } .de-row .icon-btn { width: 34px; height: 34px; } .de-row { gap: 2px; padding-inline-start: 10px; } }
+.de-defaults { border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* לוח הבקרה: שורות שנפתחות לרשימת תלמידים */
+.link-row { border: 0; background: none; width: 100%; cursor: pointer; text-align: start; font: inherit; flex-wrap: wrap; }
+.link-row:hover { background: var(--soft); }
+.rule-names { flex-basis: 100%; padding-inline-start: 34px; }

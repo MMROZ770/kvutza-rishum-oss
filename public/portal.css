@@ -1,0 +1,77 @@
+/* ===== round 12: the parents' portal (the admin screen and the panel in the student card) ===== */
+.pt-page .segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: var(--soft); max-width: 100%; width: fit-content; justify-self: start; border: 0; }
+.pt-page .segmented button, .pt-page .seg-link, .pt-form .segmented button { border: 0; background: transparent; border-radius: 8px; padding: 7px 13px; min-height: 36px; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.pt-page .segmented button[aria-pressed="true"], .pt-page .seg-link[aria-current="true"], .pt-form .segmented button[aria-pressed="true"] { background: var(--paper); color: var(--brand-ink); box-shadow: 0 1px 3px #0002; }
+.pt-form .segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: var(--soft); max-width: 100%; width: fit-content; justify-self: start; border: 0; }
+.pt-state { display: grid; gap: 10px; }
+.pt-state-now { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
+.pt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.pt-tile { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--paper); color: var(--ink); text-decoration: none; min-width: 0; }
+a.pt-tile:hover { border-color: var(--border-strong); background: var(--soft); }
+.pt-tile strong { font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pt-tile span { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.pt-tile-warn { border-color: #ecd59f; background: var(--late-bg); }
+.pt-tile-warn strong { color: var(--late); }
+.pt-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.pt-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--border); min-width: 0; }
+.pt-row:last-child { border-bottom: 0; }
+.pt-row-main { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.pt-row-main p { margin: 0; overflow-wrap: anywhere; }
+.pt-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; overflow-wrap: anywhere; }
+.pt-body-text { white-space: pre-line; }
+.pt-contact-name { font-size: 1.08rem; }
+.pt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px; align-items: start; }
+.pt-form { display: grid; gap: 14px; }
+.pt-form .form-section { display: grid; gap: 10px; min-width: 0; }
+.pt-audience { display: grid; gap: 8px; min-width: 0; }
+.pt-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip-btn { border: 1px solid var(--border-strong); background: var(--paper); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: .84rem; cursor: pointer; }
+.chip-btn:hover { background: var(--soft); }
+.pt-flags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; color: var(--late); font-weight: 700; }
+.pt-changes { display: grid; gap: 4px; margin: 0; }
+.pt-changes > div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.pt-changes dt { color: var(--muted); min-width: 110px; }
+.pt-changes dd { margin: 0; overflow-wrap: anywhere; }
+.pt-from { color: var(--muted); text-decoration: line-through; }
+.pt-photos { display: flex; flex-wrap: wrap; gap: 12px; }
+.pt-photos figure { margin: 0; display: grid; gap: 4px; justify-items: center; color: var(--muted); font-size: .84rem; }
+.pt-photos img { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.pt-template { margin: 0; padding: 10px 14px; border-inline-start: 3px solid var(--gold); background: var(--soft); border-radius: 8px; white-space: pre-line; }
+.pt-table td, .pt-table th { vertical-align: top; }
+.pt-detail { max-width: 320px; overflow-wrap: anywhere; font-size: .86rem; }
+.pick-row { display: block; width: 100%; text-align: start; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding: 9px 6px; font: inherit; cursor: pointer; }
+.pick-row:hover { background: var(--soft); }
+.pt-student .pt-row { padding: 9px 0; }
+.pt-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.pt-inline input { flex: 1 1 200px; min-width: 0; }
+.pt-stale { color: var(--late); font-weight: 700; }
+.pt-legacy-part { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); min-width: 0; }
+.pt-legacy-part:last-of-type { border-bottom: 0; }
+.pt-legacy-part h3 { margin: 0; font-size: 1rem; }
+.pt-legacy-part .pt-list { max-height: 260px; overflow-y: auto; }
+.pt-audience > * { min-width: 0; max-width: 100%; }
+.pt-phone-check { display: grid; gap: 6px; padding: 4px 0 10px; min-width: 0; }
+.pt-phone-list { max-height: 220px; overflow-y: auto; }
+.pt-phone-list .pt-row { display: block; padding: 6px 0; overflow-wrap: anywhere; }
+.pt-others { flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .pt-page .btn, .pt-student .btn { white-space: normal; max-width: 100%; text-align: start; height: auto; min-height: 36px; }
+  .pt-row-main { flex-basis: 100%; }
+  .pt-changes dt { min-width: 0; flex-basis: 100%; }
+  .pt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-tile strong { font-size: 1.3rem; }
+  .pt-page .segmented button, .pt-page .seg-link { padding-inline: 9px; }
+  /* טבלאות של קבלות, שליחות ויומן: כל שורה כרטיס קצר, עם שם העמודה לפני כל ערך (B90) */
+  .pt-cards thead { display: none; }
+  .pt-cards, .pt-cards tbody, .pt-cards tr, .pt-cards td { display: block; width: 100%; }
+  .pt-cards tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .pt-cards td { border: 0; padding: 2px 0; overflow-wrap: anywhere; max-width: none; }
+  .pt-cards td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .84rem; }
+  .pt-cards td.num { text-align: start; }
+}
+@media (max-width: 300px) {
+  .pt-grid { grid-template-columns: minmax(0, 1fr); }
+  .pt-tile { padding: 9px 10px; }
+}
+/* round 15: who sees a contact (groups and classes as ticks, wrapping) */
+.pt-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }

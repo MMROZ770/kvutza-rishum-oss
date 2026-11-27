@@ -1,0 +1,201 @@
+/* ===== קבלת תלמידים, חלק F: התכתובת (מסך התכתובת + החלק בתיק המועמד) ===== */
+/* נטען בנפרד מ-admissions.css (הרכז מקשר אותו). משתמש באותם טוקנים של app.css, מימין לשמאל. */
+
+.admf-screen { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.admf-head { gap: 12px; flex-wrap: wrap; }
+.admf-tab-body { margin-top: 6px; min-width: 0; }
+/* התת-לשוניות (רכיב tabs המשותף) חייבות לגלוש לשורה שנייה בטלפון צר, אחרת הן דוחפות את המסך */
+.admf-screen > .tabs { flex-wrap: wrap; }
+
+/* ===== צ'יפים משותפים לתור וליוצאות ===== */
+.admf-wq-chips, .admf-ob-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admf-wq-chips .chip, .admf-ob-toolbar .chip {
+  border: 1px solid var(--border-strong); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; min-height: 38px;
+}
+.admf-wq-chips .chip[aria-pressed="true"], .admf-ob-toolbar .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.admf-ob-toolbar .chip.admf-chip-bad[aria-pressed="false"] { border-color: var(--absent); color: var(--absent); }
+
+.admf-tag {
+  display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600;
+  background: var(--soft); color: var(--muted); border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+}
+.admf-tag-auto { background: var(--approved-bg); color: var(--approved); }
+
+/* ===== התור: ממתינים לתשובה ===== */
+.admf-wq-toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.admf-wq-search { flex: 1 1 240px; min-width: 180px; display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0 10px; }
+.admf-wq-search input { border: none; background: none; flex: 1; min-width: 0; padding: 9px 0; }
+.admf-wq-search input:focus-visible { outline: none; }
+.admf-wq-search .icon { color: var(--faint); flex: none; }
+.admf-wq-failed { display: flex; align-items: center; gap: 8px; background: var(--late-bg); color: var(--late); border-radius: var(--radius-sm); padding: 9px 12px; margin-bottom: 12px; font-weight: 600; }
+.admf-wq-failed a { color: inherit; }
+
+.admf-queue { display: flex; flex-direction: column; gap: 10px; }
+.admf-wq-row { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; border-inline-start: 4px solid var(--border-strong); }
+.admf-wq-row.admf-tone-fresh { border-inline-start-color: var(--present); }
+.admf-wq-row.admf-tone-warn { border-inline-start-color: var(--late); }
+.admf-wq-row.admf-tone-late { border-inline-start-color: var(--absent); background: color-mix(in srgb, var(--absent-bg) 45%, var(--paper)); }
+.admf-wq-main { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admf-wq-who { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; flex: 1 1 200px; }
+.admf-wq-id { display: flex; flex-direction: column; min-width: 0; }
+.admf-wq-name { font-weight: 700; }
+.admf-wq-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
+.admf-wq-last { display: flex; align-items: center; gap: 8px; background: var(--canvas); border-radius: var(--radius-sm); padding: 8px 10px; font-size: .9rem; min-width: 0; }
+.admf-wq-last .icon { color: var(--faint); flex: none; }
+.admf-wq-last-who { font-weight: 600; flex: none; }
+.admf-wq-last-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: var(--muted); }
+.admf-wq-last-time { flex: none; margin-inline-start: auto; font-size: .82rem; }
+.admf-wq-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ===== הצ'אט (בתיק, בחלונית המענה ובבועות) ===== */
+.admf-chat { display: flex; flex-direction: column; gap: 10px; }
+.admf-chat-empty { padding: 14px 4px; }
+.admf-chat-mini { max-height: 220px; overflow-y: auto; padding-inline-end: 2px; }
+
+.admf-msg { max-width: 82%; border: 1px solid var(--border); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; background: var(--paper); }
+.admf-msg-in { margin-inline-end: auto; border-start-start-radius: 4px; }
+.admf-msg-out { margin-inline-start: auto; background: var(--present-bg); border-color: color-mix(in srgb, var(--present) 22%, var(--present-bg)); border-start-end-radius: 4px; }
+.admf-msg-note { max-width: 100%; align-self: center; background: var(--soft); border-style: dashed; color: var(--muted); }
+.admf-msg-failed { background: var(--absent-bg); border-color: color-mix(in srgb, var(--absent) 30%, var(--absent-bg)); }
+.admf-msg-head { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); flex-wrap: wrap; }
+.admf-msg-head .icon { color: var(--faint); flex: none; }
+.admf-msg-who { font-weight: 700; color: var(--ink); }
+.admf-msg-subject { font-weight: 700; margin-bottom: 2px; }
+.admf-msg-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.admf-msg-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .78rem; color: var(--faint); }
+.admf-msg-addr { direction: ltr; unicode-bidi: isolate; }
+.admf-deliv { color: var(--present); font-weight: 600; }
+.admf-queued { color: var(--late); font-weight: 600; }
+.admf-msg-link { color: var(--approved); display: inline-flex; align-items: center; gap: 3px; text-decoration: none; }
+.admf-msg-error { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--absent); font-weight: 600; font-size: .86rem; margin-top: 2px; }
+.admf-msg-note-body, .admf-note-body { display: flex; align-items: flex-start; gap: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admf-note-body .icon { flex: none; margin-top: 2px; }
+
+/* ===== החלק בתיק המועמד ===== */
+.admf-thread-body { display: flex; flex-direction: column; gap: 14px; }
+.admf-waiting { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admf-notes { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .88rem; background: var(--canvas); border-radius: var(--radius-sm); padding: 7px 10px; }
+.admf-notes .icon { color: var(--faint); flex: none; }
+
+/* ===== תיבת הכתיבה ===== */
+.admf-composer { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); padding-top: 14px; }
+.admf-composer-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.admf-composer-row .field { margin: 0; }
+.admf-composer textarea { resize: vertical; }
+.admf-tokens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.admf-tokens-label { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.admf-token { font: inherit; font-size: .8rem; background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; color: var(--brand); }
+.admf-token:hover { background: var(--border); }
+.admf-token:disabled { opacity: .5; cursor: default; }
+.admf-composer-foot { display: flex; justify-content: flex-start; gap: 10px; }
+
+.admf-preview-wrap { display: flex; flex-direction: column; gap: 6px; }
+.admf-preview-label { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.admf-preview { background: var(--canvas); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-height: 48px; }
+.admf-preview.is-loading { opacity: .6; }
+.admf-preview-to { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.admf-preview-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; font-size: .82rem; }
+.admf-preview-chip .icon { color: var(--faint); flex: none; }
+.admf-preview-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.admf-preview-note { color: var(--muted); font-size: .84rem; margin: 6px 0 0; }
+.admf-preview-skip { display: flex; align-items: center; gap: 6px; color: var(--late); font-weight: 600; margin: 0; }
+.admf-preview-skip .icon, .admf-bulk-skip .icon { flex: none; }
+.admf-wa-window { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px; background: var(--late-bg); color: var(--late); border-radius: var(--radius-sm); font-size: .86rem; }
+
+/* ===== חלונית מענה ===== */
+.admf-answer { display: flex; flex-direction: column; gap: 14px; }
+.admf-answer-title { font-size: .95rem; margin: 0 0 8px; }
+.admf-answer-recent { background: var(--canvas); border-radius: var(--radius-sm); padding: 10px; }
+.admf-answer-note { margin: 0; font-size: .86rem; }
+
+/* ===== היוצאות ===== */
+.admf-ob-toolbar { justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.admf-outbox { display: flex; flex-direction: column; gap: 10px; }
+.admf-ob-row { padding: 11px 14px; display: flex; flex-direction: column; gap: 6px; border-inline-start: 4px solid var(--border-strong); }
+.admf-ob-bad { border-inline-start-color: var(--absent); }
+.admf-ob-queued { border-inline-start-color: var(--late); }
+.admf-ob-ok { border-inline-start-color: var(--present); }
+.admf-ob-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admf-ob-head .icon { color: var(--faint); flex: none; }
+.admf-ob-name { font-weight: 700; color: inherit; text-decoration: none; }
+.admf-ob-status { font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; }
+.admf-ob-status-ok { background: var(--present-bg); color: var(--present); }
+.admf-ob-status-bad { background: var(--absent-bg); color: var(--absent); }
+.admf-ob-status-queued { background: var(--late-bg); color: var(--late); }
+.admf-ob-time { margin-inline-start: auto; }
+.admf-ob-sub { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .82rem; color: var(--muted); }
+.admf-ob-subject { font-weight: 600; }
+.admf-ob-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); font-size: .9rem; }
+
+/* ===== תבניות ===== */
+.admf-templates { display: flex; flex-direction: column; gap: 12px; }
+.admf-tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admf-tpl-head p { margin: 0; }
+.admf-tpl-head-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.admf-tpl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.admf-tpl { padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.admf-tpl.is-off { opacity: .7; }
+.admf-tpl-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.admf-tpl-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.admf-tpl-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+.admf-tpl-ch { display: inline-flex; gap: 4px; }
+.admf-tpl-chip { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 7px; background: var(--soft); color: var(--muted); }
+.admf-tpl-body { color: var(--muted); font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.admf-tpl-acts { flex: none; }
+
+/* ===== עורך התבנית ===== */
+.admf-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.admf-editor-grid .field { margin: 0; }
+.admf-ch-row, .admf-editor-flags { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.admf-editor textarea { resize: vertical; }
+.admf-sample { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.admf-sample-pick { position: relative; }
+.admf-sample-list { position: absolute; z-index: 5; inset-inline: 0; top: calc(100% + 2px); background: var(--paper); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow); max-height: 240px; overflow-y: auto; }
+.admf-sample-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: start; background: none; border: none; font: inherit; padding: 8px 12px; cursor: pointer; }
+.admf-sample-opt:hover { background: var(--soft); }
+
+/* ===== הגדרות התכתובת ===== */
+.admf-set-sec { margin-bottom: 16px; }
+.admf-set-sec h3 { margin: 0 0 6px; font-size: 1rem; }
+.admf-conn { display: flex; flex-direction: column; gap: 5px; }
+.admf-conn li { display: flex; align-items: center; gap: 8px; }
+.admf-sla-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; margin: 8px 0; }
+.admf-set-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ===== שליחה לרבים ===== */
+.admf-bulk { display: flex; flex-direction: column; gap: 12px; }
+.admf-bulk-skipempty { margin: -2px 0; }
+.admf-bulk-sum { display: flex; flex-direction: column; gap: 6px; }
+.admf-bulk-counts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-weight: 600; }
+.admf-bulk-count-ok { color: var(--present); }
+.admf-bulk-count-skip { color: var(--late); }
+.admf-bulk-table-wrap { max-height: 320px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.admf-bulk-rows { display: flex; flex-direction: column; }
+.admf-bulk-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.admf-bulk-row:last-child { border-bottom: none; }
+.admf-bulk-row.is-skip { background: color-mix(in srgb, var(--late-bg) 40%, var(--paper)); }
+.admf-bulk-who { font-weight: 600; flex: 1 1 140px; min-width: 0; }
+.admf-bulk-dest { display: flex; flex-wrap: wrap; gap: 5px; flex: 2 1 200px; }
+.admf-bulk-skip { display: flex; align-items: center; gap: 5px; color: var(--late); font-size: .86rem; flex: 2 1 200px; }
+.admf-bulk-empty { flex: none; }
+.admf-bulk-x { flex: none; margin-inline-start: auto; }
+.admf-bulk-progress { background: var(--canvas); border-radius: var(--radius-sm); padding: 8px 12px; font-weight: 600; color: var(--muted); }
+.admf-bulk-done { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 10px; }
+.admf-bulk-done h3 { margin: 0; }
+.admf-bulk-skiplist { align-self: stretch; text-align: start; background: var(--canvas); border-radius: var(--radius-sm); padding: 10px 12px; }
+.admf-bulk-skiplist ul { margin: 4px 0 0; display: flex; flex-direction: column; gap: 3px; font-size: .88rem; }
+
+/* ===== צר (טלפון) ===== */
+@media (max-width: 560px) {
+  .admf-wq-side { margin-inline-start: 0; width: 100%; }
+  .admf-wq-last-time { margin-inline-start: 0; }
+  .admf-msg { max-width: 94%; }
+  .admf-tpl-list { grid-template-columns: 1fr; }
+  .admf-ob-toolbar { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 360px) {
+  .admf-composer-row { grid-template-columns: 1fr; }
+  .admf-wq-acts .btn { flex: 1 1 auto; }
+  .admf-msg { max-width: 100%; }
+}

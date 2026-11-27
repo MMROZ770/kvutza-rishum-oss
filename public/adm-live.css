@@ -1,0 +1,74 @@
+/* "רשימה חיה" לאיגוד ולמשרד: הדף שנפתח בקישור המוגן (src/adm-live.mjs, GET /api/admissions/live).
+   קריאה בלבד, בלי סקריפט, להדפסה. RTL, עד 240px: בטלפון כל שורה בטבלה הופכת לכרטיס. הצבעים מ־app.css. */
+@font-face { font-family: Heebo; src: url('/hebrew.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Heebo; src: url('/latin.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #29342c; --muted: #566057; --faint: #7a837b;
+  --brand: #334237; --brand-ink: #24583a; --gold: #b58a2a;
+  --canvas: #f5f2ea; --paper: #fffdf8; --soft: #ece8dd; --border: #e0dacf; --border-strong: #c9c1b2;
+  --focus: #1d5fa8; --late: #7a4f00; --late-bg: #fbefd5;
+  font-family: Heebo, Arial, sans-serif; color: var(--ink); background: var(--canvas);
+  font-size: 16px; line-height: 1.5; color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-inline-size: 240px; background: var(--canvas); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.live-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.live { max-inline-size: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+.live-head { display: grid; gap: 2px; margin-block-end: 14px; }
+.live-bh { margin: 0; font-size: .8rem; color: var(--muted); }
+.live-org { margin: 0; font-weight: 700; color: var(--brand); overflow-wrap: anywhere; }
+.live h1 { margin: 8px 0 2px; font-size: 1.55rem; line-height: 1.25; color: var(--brand); overflow-wrap: anywhere; }
+.live-for { color: var(--muted); font-weight: 600; }
+.live-season, .live-updated { margin: 0; color: var(--muted); }
+.live-season strong { color: var(--ink); }
+.live-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+.live-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 8px 18px; border-radius: 10px;
+  background: var(--brand); color: #fff; font-weight: 600; text-decoration: none; border: 1px solid var(--brand); max-inline-size: 100%; }
+.live-btn:hover { background: var(--brand-ink); }
+.live-btn-2 { background: var(--paper); color: var(--brand); border-color: var(--border-strong); }
+.live-btn-2:hover { background: var(--soft); }
+.live-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--border); border-inline-start: 4px solid var(--gold); font-size: .92rem; }
+
+.live-card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 3px 12px #3228180d; overflow: hidden; }
+.live-table { inline-size: 100%; border-collapse: collapse; }
+.live-table th, .live-table td { padding: 10px 12px; text-align: start; vertical-align: top; border-block-end: 1px solid var(--border); overflow-wrap: anywhere; }
+.live-table thead th { background: var(--soft); color: var(--muted); font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.live-table tbody tr:last-child > * { border-block-end: 0; }
+.live-table tbody tr:nth-child(even) { background: #faf8f2; }
+.live-table tbody th { font-weight: 500; }
+.live-last { font-weight: 700; }
+.live-tel { color: var(--brand-ink); white-space: nowrap; unicode-bidi: isolate; }
+.live-yes { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--late-bg); color: var(--late); font-weight: 700; font-size: .88rem; }
+.live-no, .live-none { color: var(--faint); }
+.live-empty { margin: 0; padding: 22px 16px; text-align: center; background: var(--paper); border: 1px dashed var(--border-strong); border-radius: 14px; color: var(--muted); }
+.live-foot { margin-block-start: 16px; color: var(--muted); font-size: .85rem; }
+.live-foot p { margin: 0; }
+.live-gone p { max-inline-size: 60ch; }
+
+/* טלפון: כל שורה היא כרטיס, השם בראש והשאר עם תווית (רק במסך: בהדפסה נשארת טבלה) */
+@media screen and (max-width: 720px) {
+  .live { padding: 14px 16px 28px; }
+  .live h1 { font-size: 1.3rem; }
+  .live-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .live-table, .live-table tbody, .live-table tr, .live-table th, .live-table td { display: block; inline-size: auto; }
+  .live-table tr { padding: 10px 14px; border-block-end: 1px solid var(--border); }
+  .live-table tbody tr:last-child { border-block-end: 0; }
+  .live-table th, .live-table td { padding: 1px 0; border: 0; }
+  .live-table tbody th { font-size: 1.05rem; margin-block-end: 2px; }
+  .live-table td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .85rem; }
+  .live-btn { flex: 1 1 auto; }
+}
+
+@media print {
+  :root, body { background: #fff; }
+  .live { max-inline-size: none; padding: 0; }
+  .live-actions { display: none; }
+  .live-card { box-shadow: none; border: 0; border-radius: 0; }
+  .live-note { border: 0; padding: 0; background: none; }
+  .live-table thead { display: table-header-group; }
+  .live-table tr { break-inside: avoid; }
+  .live-tel { color: inherit; text-decoration: none; }
+}

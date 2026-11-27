@@ -1,0 +1,97 @@
+{
+  "note": "made by android/tools/mesh-vectors.mjs with src/mesh-crypto.mjs; test keys only",
+  "keys": {
+    "kid": "m1-cmtqsA5342uJ",
+    "signKey": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "-aJpsHK0DVJDKwvlMM3VMNM5XZkN4OuHLf-aDD0DS9U",
+      "y": "t6DBTVljC01Exx8KdaQ9ole_HlBMAPX7TkT-mxJG3RM"
+    },
+    "encKey": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "WUChENVKUFdHR2MeJFDACXOEs8edun_gEfuAHTVSVAs",
+      "y": "kvm7AYmowLzkKRvkHhGhvlXgTUht02ji0RYfbe-w_GA"
+    }
+  },
+  "cert": {
+    "v": 1,
+    "kid": "m1-cmtqsA5342uJ",
+    "deviceId": "dev-phone-1",
+    "kind": "phone",
+    "key": {
+      "x": "BIHgFnf-22kQ7u5c_t-rSi7LQ5lVI3sbSp08fYCHvIc",
+      "y": "aQ-3QJw8DbH_4iTwqnVcQUC4nmX3fah9z35R3tlsTYw"
+    },
+    "issuedAt": "2026-11-24T10:00:00.000Z",
+    "expiresAt": "2026-12-01T10:00:00.000Z",
+    "sig": "WNSHMHsS_9qpKscmNotQ2Hy2xQT_1v9wIu65e2hWOME_4XwFHQk7--wxlzARHNYVLzmHrw7gnI8X7UqeRXU0Xw"
+  },
+  "expired": {
+    "v": 1,
+    "kid": "m1-cmtqsA5342uJ",
+    "deviceId": "dev-phone-1",
+    "kind": "phone",
+    "key": {
+      "x": "BIHgFnf-22kQ7u5c_t-rSi7LQ5lVI3sbSp08fYCHvIc",
+      "y": "aQ-3QJw8DbH_4iTwqnVcQUC4nmX3fah9z35R3tlsTYw"
+    },
+    "issuedAt": "2026-10-01T10:00:00.000Z",
+    "expiresAt": "2026-10-08T10:00:00.000Z",
+    "sig": "drcjm-WVu3ELvRvpz1xcYXOmVibYdcji5EcWRO2peYIQoHaKcFpVsbypoNv5YC0ukKxPklfrM5i1YEiv6rWcyw"
+  },
+  "item": {
+    "v": 1,
+    "kid": "m1-cmtqsA5342uJ",
+    "id": "3f0c2a52-8a43-4d0e-9a7b-6a1d2c3b4e5f",
+    "deviceId": "dev-tablet-9",
+    "at": "2026-11-24T09:58:01.500Z",
+    "epk": {
+      "x": "Tq16JW4_oIQriuUNAkbN0e-v5PyZedKNOi48SkFTea8",
+      "y": "s1Ucwc2KSIsZTmbhyzfyeSt6esG5JuIg7IzzaX_oBRI"
+    },
+    "iv": "9gLQYQaM8O8pO2Hy",
+    "ct": "JrigxrltXrPolIt848Jxx1xo7WNvJ7Z04TX1cAhpEEyVSQSQXZxCL9tv6tWqELisFiESmLkpO5cnPayuatZJjttqk9O1OUR-kWwAkI6QaV-9LrBFmDoU0tJMqscbvX8sN6CmGD78fvwCiSDMWCN6Id_mUtwhlBRflnyGzYUWs1K_KhxDRZvi4_fbOJRcpE5K7sEC_c85hqnwokGoiBSiWCLCAq_4UImH0gX09iXUrNgk0bG6V1JNqkTccQb9SC9-RcRLTO3YLjEAyHqxJi9BaIGaBhf6TxC7T2PH3vgJFOLaVwfb0dubVJB0MoK_Kf3tHsmOdgPg6Wnv2JyphL-d06IOeVh0GjE6VlKfb5e-Vkn-0CE9wf_JNLINo0VaCgIlgZLshmouMozxKubYdF37YUX-"
+  },
+  "itemHash": "cwZVAceLT97f_ADF8zJLbaCnHI0yWGV7muGwa4-JwAI",
+  "receipts": {
+    "accepted": {
+      "v": 1,
+      "kid": "m1-cmtqsA5342uJ",
+      "id": "3f0c2a52-8a43-4d0e-9a7b-6a1d2c3b4e5f",
+      "deviceId": "dev-tablet-9",
+      "result": "accepted",
+      "at": "2026-11-24T10:00:00.000Z",
+      "sig": "rLqGUf9cqQCMJHItkmLDPOuXk2ww4tUqFwDjpqjgO0-nn3hdL6MoCirT6TPpEYknFChaMHybraNN0k8zNOwuhw"
+    },
+    "rejectedCopy": {
+      "v": 1,
+      "kid": "m1-cmtqsA5342uJ",
+      "id": "3f0c2a52-8a43-4d0e-9a7b-6a1d2c3b4e5f",
+      "deviceId": "dev-tablet-9",
+      "result": "rejected",
+      "reason": "undecryptable",
+      "h": "cwZVAceLT97f_ADF8zJLbaCnHI0yWGV7muGwa4-JwAI",
+      "at": "2026-11-24T10:00:00.000Z",
+      "sig": "3dOE8_6ESui_KcVR6yn0XDmkpYKStUFRCiary0MF98Rd5rfDiCixy9tRgNVHapdxo4BpNQoj4676baTMNrJHMw"
+    },
+    "duplicate": {
+      "v": 1,
+      "kid": "m1-cmtqsA5342uJ",
+      "id": "3f0c2a52-8a43-4d0e-9a7b-6a1d2c3b4e5f",
+      "deviceId": "dev-tablet-9",
+      "result": "duplicate",
+      "at": "2026-11-24T10:00:00.000Z",
+      "sig": "GhVUeo80kL7nTKPXJfodovwoqgPBtw6NKQeHjaDgqBEGDth9acQNZgBbKIg7oSs2edVnnbhvtYQb2QBuCQ1SEA"
+    }
+  },
+  "hello": {
+    "text": "rishum-mesh-hello|1|AAAAAAAAAAAAAAAAAAAAAA|BBBBBBBBBBBBBBBBBBBBBB|dev-phone-1",
+    "sig": "MEUCIA/JbLlw8JRraDVjxBmNG7Mj0zq7vOqAEtYf5urLbeckAiEAhyruklrku/ITFzrSj1UqOiZVLQ1SWVxrztDFsjkIvKM=",
+    "key": {
+      "x": "BIHgFnf-22kQ7u5c_t-rSi7LQ5lVI3sbSp08fYCHvIc",
+      "y": "aQ-3QJw8DbH_4iTwqnVcQUC4nmX3fah9z35R3tlsTYw"
+    }
+  }
+}

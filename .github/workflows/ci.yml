@@ -1,0 +1,163 @@
+name: Rishum CI
+
+# כל שינוי עובר כאן לפני שהוא מגיע לאתר החי: Heroku פורס מהענף main רק אחרי שהבדיקות האלה עברו
+# ("Wait for CI to pass before deploy").
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: rishum-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Layout: one light job (audit + syntax, which also decides whether only documentation changed), the
+# test shards, and one aggregate job named "Rishum tests" that is the single stable check.
+#
+# The constraint: Heroku's "Wait for CI to pass" deploys a commit only when every check on it shows
+# success, so no job may end as skipped or neutral. A job-level `if:` that turns false shows the job
+# as skipped, and `paths-ignore` on the workflow leaves no check at all, so neither is used. Instead:
+# - When only documentation changed (scripts/ci-changed.mjs: *.md, docs/, but not docs/pdf-design/
+#   or a .md under the code folders), the shard matrix shrinks to a single leg, "Tests not needed
+#   (docs only)", which runs no tests, starts no database, and succeeds. Any doubt (another event,
+#   an all-zero "before", a git failure, no answer at all) gives the full 4 shards.
+# - A push to main compares with the previous push, which may never have been tested (its run was
+#   cancelled by this push, or failed). So a docs-only push skips the shards only when this workflow's
+#   run for the push of the previous commit to main passed. A pull_request run on that commit does not
+#   count. (The GitHub API, hence `actions: read` for "Audit and syntax".)
+# - The shards wait for "Audit and syntax" (for that answer) but run even when it failed, so their
+#   results still show. They are skipped only in a cancelled run.
+# - The aggregate runs always() and fails unless every other job succeeded, so it is never green over
+#   a red, cancelled or skipped job.
+jobs:
+  checks:
+    name: Audit and syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      docs_only: ${{ steps.changes.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          # Full history (the repository is small), so the next step can compare the whole pull request.
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+          cache: npm
+      # A pull request compares base...head (all of it); a push to main compares before..sha, and
+      # skips the shards only if the run for the push of `before` to main passed.
+      - name: Which tests this change needs
+        id: changes
+        # A failure here must not fail the run: without "docs_only=true", all the tests run.
+        continue-on-error: true
+        run: node scripts/ci-changed.mjs
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          # Only a push asks the API; a pull request gets no token here.
+          GITHUB_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - name: Syntax check
+        run: for f in src/*.mjs src/integrations/*.mjs public/*.mjs public/screens/*.mjs public/sw.js; do node --check "$f"; done
+
+  # The number of shards (4) is written in three places here: the name, the matrix and the test step.
+  shard:
+    name: ${{ matrix.shard == 0 && 'Tests not needed (docs only)' || format('Tests shard {0}/4', matrix.shard) }}
+    needs: checks
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # The whole suite took about 31 minutes in one job on 2026-11-23 (20 a day earlier), against a
+    # 40-minute limit. Split by order into 3 shards (2026-11-24) it took 7.8 to 11.6 minutes per shard,
+    # then 6.3 to 7.6 with the test database copied from a snapshot; by duration into 4, about 5
+    # expected. 25 leaves room for the suite to grow before a passing run is cut off.
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false   # one failing shard must not cancel the others and hide their results
+      matrix:
+        # Docs only: one leg (0) that runs nothing, instead of no leg (an empty matrix fails the run).
+        shard: ${{ fromJSON(needs.checks.outputs.docs_only == 'true' && '[0]' || '[1, 2, 3, 4]') }}
+    services:
+      postgres:
+        # Only shard 1 has the database: scripts/ci-shards.mjs always puts the real PostgreSQL test
+        # there, and fails it when the database is missing. An empty image starts no service
+        # (GitHub's workflow syntax, jobs.<job_id>.services.<service_id>.image).
+        image: ${{ matrix.shard == 1 && 'postgres:17' || '' }}
+        env:
+          POSTGRES_DB: rishum_test
+          POSTGRES_USER: rishum_test
+          POSTGRES_PASSWORD: rishum_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rishum_test -d rishum_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Only documentation changed, so there are no tests to run
+        if: matrix.shard == 0
+        run: echo "See 'Which tests this change needs' in the Audit and syntax job for the changed files."
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: matrix.shard != 0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: matrix.shard != 0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+        if: matrix.shard != 0
+      # The browser Playwright downloads, kept between runs for the version in package-lock.json and the
+      # runner's system (ImageOS, e.g. ubuntu26, from the runner's environment: a browser kept for an older
+      # Ubuntu does not come back). --with-deps still installs the system libraries and fonts, as before.
+      - name: The runner's system, for the browser cache
+        id: image
+        if: matrix.shard != 0
+        run: echo "os=${ImageOS:-unknown}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        if: matrix.shard != 0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.image.outputs.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+        if: matrix.shard != 0
+      # scripts/ci-shards.mjs splits the files by their durations (test/durations.json), runs this
+      # shard's from the longest, with the flags of "npm test" read from package.json, and prints how
+      # long each file took. The database address only in shard 1, the one with the database.
+      - name: Tests (server, browser, and real PostgreSQL in shard 1)
+        if: matrix.shard != 0
+        run: node scripts/ci-shards.mjs ${{ matrix.shard }}/4
+        env:
+          RISHUM_TEST_DATABASE_URL: ${{ matrix.shard == 1 && 'postgresql://rishum_test:rishum_test_only@127.0.0.1:5432/rishum_test' || '' }}
+
+  tests:
+    name: Rishum tests
+    needs: [checks, shard]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every shard and the checks passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          if [ -z "$RESULTS" ]; then echo "::error::No results from the jobs this one needs"; exit 1; fi
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then
+              echo "::error::A required job ended as '$r' (checks, or one of the 4 test shards)"
+              exit 1
+            fi
+          done
+          echo "All jobs passed"

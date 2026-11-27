@@ -1,0 +1,17 @@
+node_modules/
+.env
+*.private.*
+*.sqlite
+test-results/
+dist/apk/
+
+# Android app: build outputs, Gradle caches and the machine's SDK path (android/README.md)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#334237</color>
+    <color name="paper">#F4F1EA</color>
+    <color name="ink">#1F2A22</color>
+    <color name="muted">#5E6A60</color>
+    <color name="banner">#8A5A00</color>
+    <!-- the sync progress bar (notification, widget): a clear green that reads on light and dark shades -->
+    <color name="progress">#2E7D4F</color>
+    <color name="progress_track">#D7E6DC</color>
+    <color name="widget_bg">#F4F1EA</color>
+
+    <style name="Theme.Rishum" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- the app's own dialogs (Wi-Fi, release code): the brand colour, and button text as written ("Wi‑Fi", not "WI-FI") -->
+        <item name="android:alertDialogTheme">@style/Theme.Rishum.Dialog</item>
+    </style>
+
+    <style name="Theme.Rishum.Transparent" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.Rishum.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="android:buttonBarButtonStyle">@style/Rishum.DialogButton</item>
+    </style>
+
+    <style name="Rishum.DialogButton" parent="android:Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

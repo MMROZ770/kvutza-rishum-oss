@@ -1,0 +1,136 @@
+/* קבלת תלמידים, חלק G: המשרד הגשמי והאיגוד. מסך /admissions/office וחלק תיק המועמד.
+   הקובץ מקושר בנפרד ב־index.html (המתאם מקשר אותו). RTL, מובייל־פירסט, בלי גלילה אופקית של הדף. */
+
+/* ===== מסגרת המסך ===== */
+.adm-office { display: grid; gap: var(--gap, 14px); min-inline-size: 0; }
+.adm-office-tabs { margin-block-end: 2px; }
+.adm-office-body { display: grid; gap: var(--gap, 14px); min-inline-size: 0; }
+.admg-season { align-items: end; }
+.admg-season .field { margin: 0; }
+
+/* ===== כרטיס החיבור ===== */
+.admg-conn-info { display: grid; gap: 4px; }
+.admg-conn-line { margin: 0; }
+.admg-health { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.admg-dot { inline-size: 12px; block-size: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.admg-dot-ok { color: var(--present, #2e7d32); background: var(--present, #2e7d32); }
+.admg-dot-warn { color: var(--late, #b8860b); background: var(--late, #b8860b); }
+.admg-dot-down { color: var(--absent, #c62828); background: var(--absent, #c62828); }
+.admg-dot-new { color: var(--approved, #1d4ed8); background: var(--approved, #1d4ed8); }
+.admg-dot-off { color: var(--none, #8a8a8a); background: var(--none, #8a8a8a); }
+.admg-host { font-weight: 500; }
+.admg-conn-err { margin: 4px 0 0; display: flex; gap: 6px; align-items: flex-start; color: var(--absent, #c62828); font-size: .9rem; }
+.admg-conn-ok { margin: 4px 0 0; display: flex; gap: 6px; align-items: flex-start; color: var(--present, #2e7d32); font-size: .9rem; }
+.admg-conn-acts { margin-block-start: 12px; flex-wrap: wrap; gap: 8px; }
+
+/* ===== רשימות החריגים ===== */
+.admg-section { border-inline-start: 4px solid var(--border-strong); }
+.admg-tone-warn { border-inline-start-color: var(--late, #b8860b); }
+.admg-tone-new { border-inline-start-color: var(--approved, #1d4ed8); }
+.admg-tone-done { border-inline-start-color: var(--present, #2e7d32); }
+.admg-tone-open { border-inline-start-color: var(--border-strong); }
+.admg-section .card-head h2 { display: flex; align-items: center; gap: 8px; }
+.admg-section-hint { margin: 0 0 10px; }
+.admg-mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.admg-mini { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); background: var(--paper); min-inline-size: 0; }
+.admg-mini-main { display: flex; align-items: center; gap: 10px; min-inline-size: 0; flex: 1 1 200px; text-decoration: none; color: inherit; }
+.admg-mini-text { display: grid; min-inline-size: 0; }
+.admg-mini-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admg-mini-side { display: flex; align-items: center; gap: 8px; flex: none; flex-wrap: wrap; }
+
+/* ===== תוויות מצב ושיוך ===== */
+.admg-state.adm-chip { gap: 2px; }
+.admg-state-ok { background: var(--present-bg, #e3f2e4); color: var(--present, #2e7d32); }
+.admg-state-warn { background: var(--late-bg, #fdf0d5); color: var(--late, #8a6500); }
+.admg-state-out { background: var(--absent-bg, #fbe3e3); color: var(--absent, #c62828); }
+.admg-state-new { background: var(--approved-bg, #e4ecfb); color: var(--approved, #1d4ed8); }
+.admg-state-open { background: var(--soft); color: var(--muted); }
+.admg-link { display: inline-flex; align-items: center; gap: 4px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.admg-link-on { color: var(--brand-ink); }
+.admg-link-off { color: var(--muted); }
+a.admg-link-off { color: var(--approved, #1d4ed8); }
+.admg-ustatus.adm-chip { font-weight: 700; }
+.admg-tone-new.admg-ustatus { background: var(--approved-bg, #e4ecfb); color: var(--approved, #1d4ed8); }
+.admg-tone-warn.admg-ustatus { background: var(--late-bg, #fdf0d5); color: var(--late, #8a6500); }
+.admg-tone-done.admg-ustatus { background: var(--present-bg, #e3f2e4); color: var(--present, #2e7d32); }
+.admg-approved.adm-chip { background: var(--present-bg, #e3f2e4); color: var(--present, #2e7d32); gap: 3px; }
+
+/* ===== מונים וטבלת הרשומות ===== */
+.admg-counts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 12px; }
+.admg-count { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .82rem; }
+.admg-count strong { font-size: 1rem; color: var(--ink); }
+.admg-count-warn { background: var(--late-bg, #fdf0d5); color: var(--late, #8a6500); }
+.admg-count-warn strong { color: var(--late, #8a6500); }
+.admg-rec-name { text-align: start; }
+.admg-rec-he { display: block; font-weight: 700; }
+.admg-ours { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.admg-rec-table th, .admg-rec-table td { white-space: nowrap; }
+
+/* ===== חלונית הסימון Accepted ===== */
+.admg-accept { display: grid; gap: 12px; }
+.admg-accept-names { margin: 0; padding-inline-start: 20px; display: grid; gap: 2px; max-block-size: 180px; overflow: auto; }
+.admg-accept-warn { align-items: flex-start; }
+.admg-accept-warn p { margin: 0 0 4px; }
+.admg-accept-warn p:last-child { margin-block-end: 0; }
+.admg-accept-out { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.admg-accept-out li { display: flex; gap: 6px; align-items: flex-start; }
+.admg-out-ok { color: var(--present, #2e7d32); }
+.admg-out-bad { color: var(--absent, #c62828); }
+
+/* ===== הגדרות והעלאה ===== */
+.admg-settings .admg-fields { display: grid; gap: 10px; }
+.admg-fields[hidden] { display: none; }
+.admg-test-out { margin: 0; font-size: .9rem; }
+.admg-test-out.admg-ok { color: var(--present, #2e7d32); }
+.admg-test-out.admg-bad { color: var(--absent, #c62828); }
+.admg-pick { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admg-upload { min-inline-size: 0; }
+.admg-upload-stage { display: grid; gap: 10px; min-inline-size: 0; }
+.admg-map-table th, .admg-map-table td { vertical-align: middle; }
+.admg-map-deny { color: var(--muted); }
+.admg-upload-sample ul { display: grid; gap: 4px; }
+.admg-upload-sample li { display: grid; }
+
+/* ===== לשונית האיגוד ===== */
+.admg-union-filter { flex-wrap: wrap; }
+.admg-union-tools { flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.admg-union-content { display: grid; gap: 10px; min-inline-size: 0; }
+.admg-union-sel { flex-wrap: wrap; }
+.admg-union-table th, .admg-union-table td { white-space: nowrap; }
+
+/* ===== חלק תיק המועמד ===== */
+.admg-card-body { display: grid; gap: 14px; min-inline-size: 0; }
+.admg-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.admg-track-label { flex: none; }
+.admg-track-seg { flex-wrap: wrap; }
+.admg-track-ro { color: var(--muted); }
+.admg-state { display: grid; gap: 8px; }
+.admg-state-line { align-items: center; }
+.admg-accept-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.admg-accept-row p { margin: 0; flex: 1 1 200px; }
+.admg-rec { display: grid; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); padding: 12px; min-inline-size: 0; background: var(--paper); }
+.admg-rec-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+.admg-cmp-note { margin: 0; }
+.admg-rec-cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-inline-size: 0; }
+.admg-rec-cols .table-wrap { flex: 1 1 260px; min-inline-size: 0; }
+.admg-cmp-table { inline-size: 100%; }
+.admg-cmp-table th[scope="row"] { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.admg-cmp-differs td, .admg-cmp-other-script td { background: var(--late-bg, #fdf0d5); }
+.admg-cmp-only-theirs td, .admg-cmp-only-ours td { background: var(--soft); }
+.admg-cmp-more { color: var(--muted); }
+.admg-cmp-more summary { cursor: pointer; padding-block: 4px; }
+.admg-cmp-more-row td { padding: 0; }
+.admg-photo { flex: none; display: grid; gap: 6px; justify-items: center; inline-size: 128px; max-inline-size: 100%; }
+.admg-photo-img { inline-size: 128px; block-size: 128px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: var(--soft); }
+.admg-photo-note { margin: 0; display: grid; gap: 4px; justify-items: center; text-align: center; }
+.admg-norecord { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .92rem; }
+
+/* ===== מסכים צרים ===== */
+@media (max-width: 480px) {
+  .admg-mini { align-items: flex-start; }
+  .admg-rec-cols .table-wrap { flex-basis: 100%; }
+  .admg-photo { inline-size: 104px; }
+  .admg-photo-img { inline-size: 104px; block-size: 104px; }
+  .admg-accept-row { align-items: stretch; }
+}

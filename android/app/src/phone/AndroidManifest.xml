@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone edition (org.kvutza.rishum.phone, Google Play), laid over src/main/AndroidManifest.xml.
+     What the managed tablets need and a staff phone must not have is removed here: the device owner (kiosk), the self-update
+     and its install permission, the Wi-Fi picker's location and Wi-Fi permissions, the home screen alias, the adb test hooks
+     and the old Downloads permission. The code of all of these is also off at run time (BuildConfig.PHONE).
+     The foreground service runs while marks wait to be sent, and (APK 1.7.0) in the Bluetooth mesh's search windows:
+     dataSync or connectedDevice (the tablet keeps specialUse).
+     APK 1.7.0, the Bluetooth mesh (mesh/Mesh.kt; docs/plans/phone-and-mesh.md, section 7): its permissions are here only. The
+     tablets get only BLUETOOTH_CONNECT, and BLUETOOTH/BLUETOOTH_ADMIN up to SDK 30 (src/tablet/AndroidManifest.xml), to keep
+     Bluetooth on while locked; no scan, advertising or location for the mesh. BLE directly (GATT), no Google Play services. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- The mesh. Android 12 and up: "nearby devices" (one window); the scan never derives a location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 8 to 11: the old Bluetooth permissions (granted at install), and the location permission, which Android wants there for
+         a Bluetooth scan (asked while the app is open; no background location: in the background these phones only advertise).
+         The tablets' wider location permission (the Wi-Fi picker) is replaced by this one on a phone. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" tools:node="replace" />
+    <!-- the service while the mesh searches (no daily limit, unlike dataSync on Android 15) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- "alarms & reminders": the search starts by itself 15 minutes before every seder (MeshSchedule.kt) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <uses-feature android:name="android.software.device_admin" tools:node="remove" />
+    <!-- a phone without Bluetooth (Low Energy) installs and works as before, only without the mesh (Play must not filter it out) -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- the location permission (up to Android 11, for the scan) implies a required location feature: it is not -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application>
+        <!-- no lock task on a phone. The name under the icon is short (the app's name stays "מערכת הרישום CYTTL 770"). -->
+        <activity android:name=".MainActivity" android:label="@string/launcher_name" tools:remove="android:lockTaskMode" />
+
+        <activity-alias android:name=".HomeAlias" tools:node="remove" />
+
+        <!-- while marks wait to be sent, and in the mesh's search windows (StatusService.shouldRun); it stops when neither is left -->
+        <service
+            android:name=".StatusService"
+            android:foregroundServiceType="dataSync|connectedDevice"
+            tools:replace="android:foregroundServiceType">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" tools:node="remove" />
+        </service>
+
+        <!-- the report to the server every 15 minutes, without a service that stays (HeartbeatJob.kt) -->
+        <service
+            android:name=".HeartbeatJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- the mesh: the alarm before a seder (only the app's own alarm reaches it), and Android's news that moves the alarm -->
+        <receiver android:name=".MeshAlarmReceiver" android:exported="false" />
+        <receiver android:name=".MeshSystemReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".QaReceiver" tools:node="remove" />
+        <receiver android:name=".kiosk.UpdateReceiver" tools:node="remove" />
+        <receiver android:name=".kiosk.AdminReceiver" tools:node="remove" />
+        <activity android:name=".kiosk.ProvisioningModeActivity" tools:node="remove" />
+        <activity android:name=".kiosk.PolicyComplianceActivity" tools:node="remove" />
+    </application>
+</manifest>
