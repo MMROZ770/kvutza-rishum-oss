@@ -3,6 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { openMemoryDb } from '../src/db.mjs';
 import { seedDemo, DEMO_USERS } from '../src/seed-demo.mjs';
 import { createApp, demoTransports } from '../src/server.mjs';
@@ -107,10 +110,24 @@ test('an install code enrolls a fresh managed tablet by itself, approved for the
   } finally { await t.close(); }
 });
 
-test('the provisioning QR is made on request, for a devices manager only', async () => {
+test('the provisioning QR is made on request, for a devices manager only', async ctx => {
+  const dist = await mkdtemp(join(tmpdir(), 'rishum-provision-'));
+  const previousDist = process.env.RISHUM_APK_DIR;
+  process.env.RISHUM_APK_DIR = dist;
+  ctx.after(async () => {
+    if (previousDist === undefined) delete process.env.RISHUM_APK_DIR;
+    else process.env.RISHUM_APK_DIR = previousDist;
+    await rm(dist, { recursive: true, force: true });
+  });
   const t = await app();
   try {
     assert.equal((await t.call('GET', '/android/provision-qr.svg', null, 'registrar')).status, 403);
+    assert.equal((await t.call('GET', '/android/provision-qr.svg')).status, 404);
+    await writeFile(join(dist, 'release.json'), JSON.stringify({
+      versionCode: 1,
+      apkSha256: '0'.repeat(64),
+      provisioning: { 'android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION': 'https://school.example/rishum.apk' },
+    }));
     const r = await t.call('GET', '/android/provision-qr.svg');
     assert.equal(r.status, 200);
     assert.match(String(r.body), /^<svg /);
